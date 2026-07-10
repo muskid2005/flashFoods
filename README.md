@@ -1,4 +1,6 @@
-# Welcome to your Expo app 👋
+APP VIDEO LINK: https://drive.google.com/file/d/1wLOo4bJQJ41orbC1HH-4pFV2UeJCbclE/view?usp=sharing
+
+I'm# Welcome to your Expo app 👋
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
