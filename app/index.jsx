@@ -5,7 +5,7 @@ import {useState} from "react"
 import { Checkbox } from 'expo-checkbox';
 import Entypo from '@expo/vector-icons/Entypo';
 import { router } from "expo-router";
-import { signIn, signUpNewUSer } from "../auth/emailPassword.js"
+import { signIn, signUpNewUSer, verify } from "../auth/emailPassword.js"
 import { useStore } from "../store/user.js";
 import { signInWithGoogle } from "../auth/googleAuth.js";
 
@@ -19,6 +19,7 @@ export default function Index() {
   const [start, setStart] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  // const [verification, setVerification] = useState(false)
 
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
@@ -39,7 +40,6 @@ export default function Index() {
       
       // const name = user?.user_metadata?.fullName || user?.user_metadata?.name || "Google User";
       
-      console.log(user)
       // setUser(name);
       router.push("/(tabs)/home");
     } else if (result?.error) {
@@ -53,7 +53,8 @@ export default function Index() {
       try{
       setLoading(true)
       const result = await signUpNewUSer(fullName, email, password)
-      
+
+
       if (result.message) {
         
         setError(result.message)
@@ -111,8 +112,29 @@ export default function Index() {
     setPassword("")
   }
 
+  // async function runVerification(){
+  //   setLoading(true)
+  //   const check = await verify()
+  //   console.log({verificationResult: check})
+  //   if(check.message){
+  //     setError(check.message)
+  //     setLoading(false)
+  //   }else if(check.success){
+  //     setLoading(false)
+  //     router.push("/(tabs)/home")
+      
+  //   }else {
+  //     setError("Something went wrong")
+  //     setLoading(false)
+  //   }
+  //   setLoading(false)
+  // }
+  
+
   return (
     <SafeAreaView style={style.parent}>
+
+      
 
       <Image style={style.image} source={require("../assets/images/home.jpg")} />
       
@@ -131,11 +153,11 @@ export default function Index() {
       {start &&
       <View style={style.form}>
         <View style={style.formOption}>
-          <Pressable onPress={()=> setEntry("Log In")} style={[style.formOptionList, entry === "Log In" ? {backgroundColor : "#FFFFFF"}  : ""]}>
+          <Pressable disabled={loading} onPress={()=> setEntry("Log In")} style={[style.formOptionList, entry === "Log In" ? {backgroundColor : "#FFFFFF"}  : ""]}>
             <Text>Log In</Text>
           </Pressable>
 
-          <Pressable onPress={()=> setEntry("Sign up")} style={[style.formOptionList, entry === "Sign up" ? {backgroundColor : "#FFFFFF"}  : ""]}>
+          <Pressable disabled={loading} onPress={()=> setEntry("Sign up")} style={[style.formOptionList, entry === "Sign up" ? {backgroundColor : "#FFFFFF"}  : ""]}>
             <Text>Sign up</Text>
           </Pressable>
         </View>
@@ -234,15 +256,46 @@ export default function Index() {
         </View>
 
       </View>}
+      {/* {verification &&
+        <View style={style.parentn}>
+          {error && <View style={{ marginBottom: -20, marginTop: 5, alignItems: "center"}}><Text style={{ fontFamily: 'regular', fontSize: 12, color: "#ec1111"}}>{error}</Text></View>}
+          <Text style={{fontFamily: "bold", textAlign: "center", width: "70%"}}>CHECK YOUR EMAIL FOR VERIFICATION LINK, ONCE VERIFIED CLICK THE BUTTON BELOW</Text>
+          <Pressable disabled={loading} onPress={()=>runVerification()} style={[style.btnnn, {backgroundColor: loading ? "#4183e6" : "#0501dd"}]}><Text style={{fontFamily: "regular", color: "#FFFFFF"}}>VERIFIED</Text></Pressable>
+          { loading &&
+            <View style={{position: "absolute", top: "50%"}}><ActivityIndicator size="large" /></View>
+            }
+        </View>
+      } */}
       {!start && <Pressable style={style.start} onPress={()=> setStart(true)}><Text>Get Started</Text></Pressable>}
           { loading &&
       <View style={{position: "absolute", top: "50%"}}><ActivityIndicator size="large" /></View>
       }
+
+
     </SafeAreaView>
   );
 }
 
 const style = StyleSheet.create({
+  // parentn: {
+  //       justifyContent: "center",
+  //       alignItems: "center",
+  //       gap: 48,
+  //       position: "absolute",
+  //       backgroundColor: "yellow",
+  //       width: "100%",
+  //       alignSelf: "center",
+  //       top: 48
+  //       // height: "100%"
+  //   },
+  //   btnnn: {
+  //       width: "50%",
+  //       height: 48,
+  //       backgroundColor: "#0501dd",
+  //       alignItems: "center",
+  //       justifyContent: "center",
+  //       borderRadius: 24
+  // },
   logo: {
     width: 80,
     height: 80

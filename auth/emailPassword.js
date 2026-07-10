@@ -53,3 +53,25 @@ export async function signOut() {
 
   return { error };
 }
+
+export async function verify() {
+  await supabase.auth.refreshSession();
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+
+  if (error) {
+    return { message: error.message };
+  }
+  if (!user) {
+    return { message: "Try logging in again" };
+  }
+  if (user && user.email_confirmed_at) {
+    return { success: "success" };
+  } else {
+    return {
+      message: "You haven't verify your email yet please check your email",
+    };
+  }
+}

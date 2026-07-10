@@ -16,7 +16,6 @@ export async function signInWithGoogle() {
     useProxy: true,
   });
 
-  console.log("Redirect URI:", redirectUri);
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
     options: {
